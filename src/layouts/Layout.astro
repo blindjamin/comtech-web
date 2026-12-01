@@ -1,0 +1,61 @@
+---
+import '@fontsource-variable/inter-tight';
+import '@fontsource-variable/jetbrains-mono';
+import '../styles/global.css';
+import { ClientRouter } from 'astro:transitions';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'COMTech — Estudio de Ingeniería de Software y Plataformas Digitales',
+  description = 'COMTech es un estudio chileno de ingeniería de software. Diseñamos y construimos plataformas web, PWAs, A.R.C.A. para municipalidades y software a medida listo para producción en Google Cloud.',
+} = Astro.props;
+
+const orgSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'COMTech',
+  description,
+  areaServed: 'CL',
+  email: 'contacto@comtech.cl',
+  url: 'https://github.com/blindjamin',
+};
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#000000" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_CL" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(orgSchema)} />
+    <ClientRouter />
+  </head>
+  <body class="bg-black text-white antialiased selection:bg-[#635BFF] selection:text-white">
+    <a
+      href="#contenido-principal"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-lg focus:bg-[#635BFF] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white focus:outline-none"
+    >
+      Saltar al contenido principal
+    </a>
+    <slot />
+  </body>
+</html>

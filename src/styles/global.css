@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter Tight Variable", "Inter Tight", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-accent: #635BFF;
+  --color-accent-hover: #5348F5;
+  --color-accent-soft: #EDE9FE;
+  --color-coral: #FF5A4E;
+  --color-mint-bg: #D1FAE5;
+  --color-mint-ink: #059669;
+  --color-surface: #F5F5F7;
+  --color-ink: #111113;
+  --color-ink-muted: #52525B;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #000000;
+    color: #ffffff;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle geometric square grid for dark bookends (Hero / Footer) */
+.bg-pixel-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Brushed metallic dark surface for Hero engineering artifact card */
+.surface-brushed-dark {
+  background:
+    radial-gradient(120% 90% at 85% 15%, rgba(99, 91, 255, 0.18) 0%, rgba(99, 91, 255, 0) 55%),
+    linear-gradient(135deg, #1b1b21 0%, #0c0c10 55%, #16161d 100%);
+}
+
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 28s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-marquee {
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .glass-surface {
+    backdrop-filter: none !important;
+    background-color: #0d0d11 !important;
+  }
+}

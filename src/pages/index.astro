@@ -1,0 +1,28 @@
+---
+import Layout from '../layouts/Layout.astro'
+import { Navbar } from '../components/Navbar'
+import { Hero } from '../components/Hero'
+import { ServicesBento } from '../components/ServicesBento'
+import { CaseStudyArca } from '../components/CaseStudyArca'
+import { EngagementModels } from '../components/EngagementModels'
+import { ProcessSection } from '../components/ProcessSection'
+import { TeamSection } from '../components/TeamSection'
+import { FaqSection } from '../components/FaqSection'
+import { ContactSection } from '../components/ContactSection'
+import Footer from '../components/Footer.astro'
+---
+
+<Layout>
+  <Navbar client:load />
+  <main id="contenido-principal">
+    <Hero client:load />
+    <ServicesBento client:visible />
+    <CaseStudyArca client:visible />
+    <EngagementModels client:visible />
+    <ProcessSection client:visible />
+    <TeamSection client:visible />
+    <FaqSection client:visible />
+    <ContactSection client:visible />
+  </main>
+  <Footer />
+</Layout>
