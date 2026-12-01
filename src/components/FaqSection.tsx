@@ -2,8 +2,9 @@ import { useState } from 'react'
 import { AnimatePresence, MotionConfig, motion } from 'motion/react'
 import { ArrowRight, CaretDown, CheckCircle } from '@phosphor-icons/react'
 import { FAQ_ITEMS } from '../data/site'
+import { BlurReveal } from './RevioMotion'
 
-const easeOutExpo = [0.22, 1, 0.36, 1] as const
+const EASE_OUT_EXPO = [0.22, 1, 0.36, 1] as const
 
 export function FaqSection() {
   const [openId, setOpenId] = useState<string>(FAQ_ITEMS[0].id)
@@ -15,14 +16,7 @@ export function FaqSection() {
         className="bg-white text-[#111113] py-20 md:py-28 border-t border-zinc-100"
       >
         <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-          {/* Left Sticky Intro */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.5, ease: easeOutExpo }}
-            className="lg:col-span-5 lg:sticky lg:top-28"
-          >
+          <BlurReveal className="lg:col-span-5 lg:sticky lg:top-28">
             <div className="inline-flex items-center gap-2 text-sm font-medium text-[#635BFF]">
               <CheckCircle size={16} weight="fill" aria-hidden="true" />
               <span>Preguntas frecuentes</span>
@@ -40,9 +34,8 @@ export function FaqSection() {
               <span>Hacer una consulta directa</span>
               <ArrowRight size={15} weight="bold" aria-hidden="true" />
             </a>
-          </motion.div>
+          </BlurReveal>
 
-          {/* Right Animated Accordion */}
           <div className="lg:col-span-7 flex flex-col gap-3">
             {FAQ_ITEMS.map((item) => {
               const isOpen = openId === item.id
@@ -52,7 +45,7 @@ export function FaqSection() {
               return (
                 <div
                   key={item.id}
-                  className="rounded-2xl bg-[#F5F5F7] border border-zinc-200/80 overflow-hidden"
+                  className="rounded-2xl bg-[#F5F5F7] overflow-hidden"
                 >
                   <button
                     id={buttonId}
@@ -67,7 +60,7 @@ export function FaqSection() {
                     </span>
                     <motion.span
                       animate={{ rotate: isOpen ? 180 : 0 }}
-                      transition={{ duration: 0.22, ease: easeOutExpo }}
+                      transition={{ duration: 0.22, ease: EASE_OUT_EXPO }}
                       className="shrink-0 text-[#52525B]"
                     >
                       <CaretDown size={18} weight="bold" aria-hidden="true" />
@@ -83,7 +76,7 @@ export function FaqSection() {
                         initial={{ height: 0, opacity: 0 }}
                         animate={{ height: 'auto', opacity: 1 }}
                         exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.24, ease: easeOutExpo }}
+                        transition={{ duration: 0.24, ease: EASE_OUT_EXPO }}
                         className="overflow-hidden"
                       >
                         <div className="px-6 pb-5 pt-1 text-sm sm:text-base text-[#52525B] leading-relaxed border-t border-zinc-200/60">

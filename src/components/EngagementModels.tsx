@@ -1,8 +1,9 @@
 import { MotionConfig, motion } from 'motion/react'
 import { ArrowRight, Check, CheckCircle } from '@phosphor-icons/react'
 import { ENGAGEMENT_MODELS } from '../data/site'
+import { BlurReveal } from './RevioMotion'
 
-const easeOutExpo = [0.22, 1, 0.36, 1] as const
+const EASE_OUT_EXPO = [0.22, 1, 0.36, 1] as const
 
 export function EngagementModels() {
   return (
@@ -12,24 +13,18 @@ export function EngagementModels() {
         className="bg-white text-[#111113] py-20 md:py-24 border-t border-zinc-100"
       >
         <div className="max-w-7xl mx-auto px-6">
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.5, ease: easeOutExpo }}
-            className="max-w-2xl"
-          >
+          <BlurReveal className="max-w-2xl">
             <div className="inline-flex items-center gap-2 text-sm font-medium text-[#635BFF]">
               <CheckCircle size={16} weight="fill" aria-hidden="true" />
-              <span>Cómo colaborar con COMTech</span>
+              <span>Cómo colaborar</span>
             </div>
             <h2 className="mt-3 text-3xl sm:text-5xl font-semibold tracking-[-0.03em] leading-[1.08] text-[#111113]">
               Dos caminos claros según tu desafío.
             </h2>
             <p className="mt-4 text-base sm:text-lg text-[#52525B] leading-relaxed">
-              Ya sea que necesites construir una herramienta digital desde cero o implementar nuestra plataforma municipal A.R.C.A., definimos el alcance contigo antes de cotizar.
+              Construimos software a medida desde cero o adaptamos A.R.C.A. para tu comuna, definiendo el alcance contigo antes de cotizar.
             </p>
-          </motion.div>
+          </BlurReveal>
 
           <div className="mt-12 grid grid-cols-1 lg:grid-cols-2 gap-6">
             {ENGAGEMENT_MODELS.map((model, idx) => {
@@ -37,18 +32,19 @@ export function EngagementModels() {
               return (
                 <motion.div
                   key={model.id}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
+                  initial={{ opacity: 0, y: 20, filter: 'blur(6px)' }}
+                  whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
                   viewport={{ once: true, amount: 0.15 }}
                   transition={{
-                    duration: 0.5,
+                    duration: 0.55,
                     delay: idx * 0.08,
-                    ease: easeOutExpo,
+                    ease: EASE_OUT_EXPO,
                   }}
-                  className={`relative rounded-3xl p-8 sm:p-10 flex flex-col justify-between overflow-hidden ${
+                  whileHover={{ y: -3 }}
+                  className={`relative rounded-[32px] p-8 sm:p-10 flex flex-col justify-between overflow-hidden ${
                     isFeatured
-                      ? 'bg-[#0A0A0F] text-white border border-[#635BFF]/40 shadow-[0_24px_60px_-24px_rgba(99,91,255,0.45)]'
-                      : 'bg-[#F5F5F7] text-[#111113] border border-zinc-200/80'
+                      ? 'bg-[#07070A] text-white border border-[#635BFF]/40 shadow-[0_24px_60px_-24px_rgba(99,91,255,0.45)]'
+                      : 'bg-[#F5F5F7] text-[#111113]'
                   }`}
                 >
                   {isFeatured && (

@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro'
 import { Navbar } from '../components/Navbar'
 import { Hero } from '../components/Hero'
 import { ServicesBento } from '../components/ServicesBento'
+import { CoreFeaturesRevio } from '../components/CoreFeaturesRevio'
 import { CaseStudyArca } from '../components/CaseStudyArca'
 import { EngagementModels } from '../components/EngagementModels'
 import { ProcessSection } from '../components/ProcessSection'
@@ -17,6 +18,7 @@ import Footer from '../components/Footer.astro'
   <main id="contenido-principal">
     <Hero client:load />
     <ServicesBento client:visible />
+    <CoreFeaturesRevio client:visible />
     <CaseStudyArca client:visible />
     <EngagementModels client:visible />
     <ProcessSection client:visible />

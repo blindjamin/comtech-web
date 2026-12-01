@@ -7,26 +7,27 @@ import {
   Palette,
 } from '@phosphor-icons/react'
 import { SERVICES, type ServiceItem } from '../data/site'
+import { BlurReveal } from './RevioMotion'
 
-const easeOutExpo = [0.22, 1, 0.36, 1] as const
+const EASE_OUT_EXPO = [0.22, 1, 0.36, 1] as const
 
-function ServiceIconChip({ tone }: { tone: ServiceItem['tone'] }) {
-  const styles: Record<ServiceItem['tone'], { bg: string; icon: React.ReactNode }> = {
-    violet: {
-      bg: 'bg-gradient-to-br from-[#635BFF] to-[#8B5CF6] text-white',
-      icon: <Browsers size={22} weight="duotone" aria-hidden="true" />,
+function RevioIconChip({ tone }: { tone: ServiceItem['tone'] }) {
+  const styles: Record<ServiceItem['tone'], { cls: string; icon: React.ReactNode }> = {
+    mint: {
+      cls: 'squircle-mint text-white',
+      icon: <Browsers size={22} weight="fill" aria-hidden="true" />,
     },
     indigo: {
-      bg: 'bg-[#EDE9FE] text-[#635BFF]',
-      icon: <Code size={22} weight="duotone" aria-hidden="true" />,
+      cls: 'squircle-lilac text-[#635BFF]',
+      icon: <Code size={22} weight="bold" aria-hidden="true" />,
     },
     coral: {
-      bg: 'bg-[#FFE8E5] text-[#FF5A4E]',
-      icon: <Palette size={22} weight="duotone" aria-hidden="true" />,
+      cls: 'squircle-coral text-white',
+      icon: <Palette size={22} weight="fill" aria-hidden="true" />,
     },
-    mint: {
-      bg: 'bg-[#D1FAE5] text-[#059669]',
-      icon: <CloudCheck size={22} weight="duotone" aria-hidden="true" />,
+    violet: {
+      cls: 'squircle-violet text-white',
+      icon: <CloudCheck size={22} weight="fill" aria-hidden="true" />,
     },
   }
 
@@ -34,7 +35,7 @@ function ServiceIconChip({ tone }: { tone: ServiceItem['tone'] }) {
 
   return (
     <div
-      className={`h-11 w-11 rounded-xl flex items-center justify-center shadow-xs ${current.bg}`}
+      className={`h-11 w-11 rounded-xl flex items-center justify-center ${current.cls}`}
     >
       {current.icon}
     </div>
@@ -44,79 +45,84 @@ function ServiceIconChip({ tone }: { tone: ServiceItem['tone'] }) {
 export function ServicesBento() {
   return (
     <MotionConfig reducedMotion="user">
-      <section id="servicios" className="bg-white text-[#111113] py-20 md:py-28">
+      <section id="servicios" className="bg-white text-[#111113] py-24 md:py-32">
         <div className="max-w-7xl mx-auto px-6">
-          {/* Header */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.5, ease: easeOutExpo }}
-            className="max-w-2xl"
-          >
+          <BlurReveal className="max-w-2xl">
             <div className="inline-flex items-center gap-2 text-sm font-medium text-[#635BFF]">
               <CheckCircle size={16} weight="fill" aria-hidden="true" />
-              <span>Capacidades de Ingeniería</span>
+              <span>Servicios</span>
             </div>
             <h2 className="mt-3 text-3xl sm:text-5xl font-semibold tracking-[-0.03em] leading-[1.08] text-[#111113]">
-              Todo lo necesario para llevar una idea a software real.
+              Ingeniería pensada para operar en el mundo real.
             </h2>
-            <p className="mt-4 text-base sm:text-lg text-[#52525B] leading-relaxed">
-              Combinamos diseño de producto, arquitectura full-stack y buenas prácticas de seguridad para entregar plataformas mantenibles desde el primer sprint.
-            </p>
-          </motion.div>
+          </BlurReveal>
 
-          {/* Asymmetric Bento Grid */}
+          {/* Revio-style borderless soft #F5F5F7 bento grid + real ARCA mobile preview tile */}
           <div className="mt-12 grid grid-cols-1 md:grid-cols-12 gap-5">
-            {SERVICES.map((service, idx) => {
-              const colSpan =
-                service.span === 'wide' ? 'md:col-span-7' : 'md:col-span-5'
-
-              return (
+            {/* Left 4 capability cards in 2x2 */}
+            <div className="md:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-5">
+              {SERVICES.map((service, idx) => (
                 <motion.article
                   key={service.id}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
+                  initial={{ opacity: 0, y: 20, filter: 'blur(6px)' }}
+                  whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
                   viewport={{ once: true, amount: 0.15 }}
                   transition={{
-                    duration: 0.5,
+                    duration: 0.55,
                     delay: idx * 0.06,
-                    ease: easeOutExpo,
+                    ease: EASE_OUT_EXPO,
                   }}
-                  whileHover={{ y: -3 }}
-                  className={`${colSpan} rounded-3xl bg-[#F5F5F7] border border-zinc-200/80 p-7 sm:p-8 flex flex-col justify-between transition-shadow duration-200 hover:shadow-[0_16px_40px_-20px_rgba(17,17,19,0.12)]`}
+                  whileHover={{ y: -4 }}
+                  className="rounded-[28px] bg-[#F5F5F7] p-7 sm:p-8 flex flex-col justify-between min-h-[216px] transition-shadow duration-200 hover:shadow-[0_18px_40px_-24px_rgba(17,17,19,0.16)]"
                 >
-                  <div>
-                    <div className="flex items-center justify-between gap-4">
-                      <ServiceIconChip tone={service.tone} />
-                      <span className="font-mono text-xs text-[#52525B] bg-white px-2.5 py-1 rounded-md border border-zinc-200/80">
-                        {service.tag}
-                      </span>
-                    </div>
-
-                    <h3 className="mt-6 text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-[#111113]">
+                  <RevioIconChip tone={service.tone} />
+                  <div className="mt-8">
+                    <h3 className="text-lg sm:text-xl font-semibold tracking-[-0.02em] text-[#111113]">
                       {service.title}
                     </h3>
-                    <p className="mt-2.5 text-sm sm:text-base text-[#52525B] leading-relaxed">
+                    <p className="mt-2 text-sm text-[#52525B] leading-relaxed">
                       {service.description}
                     </p>
                   </div>
-
-                  {/* Subtle micro-deliverables row */}
-                  <div className="mt-7 pt-5 border-t border-zinc-200/70 flex flex-wrap gap-2">
-                    {service.deliverables.map((item) => (
-                      <span
-                        key={item}
-                        className="inline-flex items-center gap-1.5 rounded-lg bg-white px-3 py-1.5 text-xs font-medium text-[#111113] border border-zinc-200/70"
-                      >
-                        <span className="h-1.5 w-1.5 rounded-full bg-[#635BFF]" />
-                        {item}
-                      </span>
-                    ))}
-                  </div>
                 </motion.article>
-              )
-            })}
+              ))}
+            </div>
+
+            {/* Right tall visual feature tile showcasing real A.R.C.A. PWA screen */}
+            <motion.div
+              initial={{ opacity: 0, y: 24, filter: 'blur(8px)' }}
+              whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.65, delay: 0.18, ease: EASE_OUT_EXPO }}
+              className="md:col-span-4 rounded-[28px] bg-[#F5F5F7] p-7 pb-0 flex flex-col justify-between overflow-hidden group"
+            >
+              <div>
+                <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#635BFF]">
+                  A.R.C.A. PWA
+                </span>
+                <h3 className="mt-2 text-xl font-semibold tracking-[-0.02em] text-[#111113]">
+                  Experiencia móvil directa
+                </h3>
+                <p className="mt-1.5 text-sm text-[#52525B]">
+                  Flujo ciudadano simple desde el teléfono.
+                </p>
+              </div>
+
+              <motion.div
+                whileHover={{ y: -8 }}
+                transition={{ type: 'spring', stiffness: 260, damping: 22 }}
+                className="mt-7 mx-auto w-[210px] rounded-t-[26px] bg-[#111113] p-2 pb-0 shadow-[0_20px_50px_-15px_rgba(0,0,0,0.35)]"
+              >
+                <div className="rounded-t-[20px] overflow-hidden bg-white">
+                  <img
+                    src="/arca/app-solicitud.jpg"
+                    alt="Pantalla móvil de nueva solicitud en A.R.C.A."
+                    loading="lazy"
+                    className="w-full h-[270px] object-cover object-top"
+                  />
+                </div>
+              </motion.div>
+            </motion.div>
           </div>
         </div>
       </section>

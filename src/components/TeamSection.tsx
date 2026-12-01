@@ -1,16 +1,9 @@
 import { MotionConfig, motion } from 'motion/react'
 import { CheckCircle } from '@phosphor-icons/react'
-import { TEAM_MEMBERS, type TeamMember } from '../data/site'
+import { TEAM_MEMBERS } from '../data/site'
+import { BlurReveal } from './RevioMotion'
 
-const easeOutExpo = [0.22, 1, 0.36, 1] as const
-
-const AVATAR_TONES: Record<TeamMember['accent'], string> = {
-  violet: 'bg-[#EDE9FE] text-[#635BFF] border-[#DDD6FE]',
-  indigo: 'bg-[#E0E7FF] text-[#4338CA] border-[#C7D2FE]',
-  mint: 'bg-[#D1FAE5] text-[#059669] border-[#A7F3D0]',
-  coral: 'bg-[#FFE8E5] text-[#E11D48] border-[#FECDD3]',
-  slate: 'bg-zinc-200/80 text-[#111113] border-zinc-300',
-}
+const EASE_OUT_EXPO = [0.22, 1, 0.36, 1] as const
 
 export function TeamSection() {
   return (
@@ -20,69 +13,54 @@ export function TeamSection() {
         className="bg-white text-[#111113] py-20 md:py-28 border-t border-zinc-100"
       >
         <div className="max-w-7xl mx-auto px-6">
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.5, ease: easeOutExpo }}
-            className="max-w-2xl"
-          >
+          <BlurReveal className="max-w-2xl">
             <div className="inline-flex items-center gap-2 text-sm font-medium text-[#635BFF]">
               <CheckCircle size={16} weight="fill" aria-hidden="true" />
               <span>Equipo COMTech</span>
             </div>
             <h2 className="mt-3 text-3xl sm:text-5xl font-semibold tracking-[-0.03em] leading-[1.08] text-[#111113]">
-              Cinco especialistas, un solo equipo responsable de punta a punta.
+              Cinco especialistas, un solo equipo de punta a punta.
             </h2>
             <p className="mt-4 text-base sm:text-lg text-[#52525B] leading-relaxed">
-              Trabajas directamente con quienes diseñan, programan, prueban y despliegan tu plataforma — sin intermediarios.
+              Trabajas directamente con quienes diseñan, programan, prueban y despliegan tu plataforma.
             </p>
-          </motion.div>
+          </BlurReveal>
 
-          <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
             {TEAM_MEMBERS.map((member, idx) => (
               <motion.article
                 key={member.name}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0, y: 20, filter: 'blur(6px)' }}
+                whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{
-                  duration: 0.48,
+                  duration: 0.55,
                   delay: idx * 0.06,
-                  ease: easeOutExpo,
+                  ease: EASE_OUT_EXPO,
                 }}
-                whileHover={{ y: -3 }}
-                className="rounded-3xl bg-[#F5F5F7] border border-zinc-200/80 p-7 flex flex-col justify-between"
+                className="group rounded-[28px] bg-[#F5F5F7] p-3 pb-6 flex flex-col justify-between transition-shadow duration-200 hover:shadow-[0_18px_40px_-24px_rgba(17,17,19,0.16)]"
               >
                 <div>
-                  <div className="flex items-center gap-4">
-                    {member.photo ? (
-                      <img
-                        src={member.photo}
-                        alt={member.name}
-                        className="h-12 w-12 rounded-2xl object-cover border border-zinc-200"
-                      />
-                    ) : (
-                      <div
-                        aria-hidden="true"
-                        className={`h-12 w-12 rounded-2xl border flex items-center justify-center font-mono text-sm font-semibold ${AVATAR_TONES[member.accent]}`}
-                      >
-                        {member.initials}
-                      </div>
-                    )}
-                    <div>
-                      <h3 className="text-lg font-semibold tracking-[-0.015em] text-[#111113]">
-                        {member.name}
-                      </h3>
-                      <p className="text-xs font-medium text-[#635BFF]">
-                        {member.role}
-                      </p>
-                    </div>
+                  <div className="aspect-square w-full rounded-[22px] overflow-hidden bg-zinc-200">
+                    <img
+                      src={member.photo}
+                      alt={member.name}
+                      loading="lazy"
+                      className="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                    />
                   </div>
 
-                  <p className="mt-5 text-sm text-[#52525B] leading-relaxed">
-                    {member.focus}
-                  </p>
+                  <div className="px-2.5 pt-5">
+                    <h3 className="text-base font-semibold tracking-[-0.015em] text-[#111113]">
+                      {member.name}
+                    </h3>
+                    <p className="mt-0.5 text-xs font-medium text-[#635BFF]">
+                      {member.role}
+                    </p>
+                    <p className="mt-2.5 text-xs text-[#52525B] leading-relaxed">
+                      {member.focus}
+                    </p>
+                  </div>
                 </div>
               </motion.article>
             ))}

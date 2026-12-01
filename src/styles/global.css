@@ -35,19 +35,33 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Subtle geometric square grid for dark bookends (Hero / Footer) */
-.bg-pixel-grid {
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
-  background-size: 40px 40px;
+/* Brushed obsidian metallic surface inspired by Revio's Studio Seven card */
+.surface-revio-card {
+  background:
+    radial-gradient(110% 80% at 88% 12%, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0) 55%),
+    radial-gradient(90% 80% at 12% 85%, rgba(99, 91, 255, 0.12) 0%, rgba(99, 91, 255, 0) 52%),
+    linear-gradient(135deg, #212126 0%, #0d0d10 52%, #19191e 100%);
 }
 
-/* Brushed metallic dark surface for Hero engineering artifact card */
-.surface-brushed-dark {
-  background:
-    radial-gradient(120% 90% at 85% 15%, rgba(99, 91, 255, 0.18) 0%, rgba(99, 91, 255, 0) 55%),
-    linear-gradient(135deg, #1b1b21 0%, #0c0c10 55%, #16161d 100%);
+/* Glossy squircle icon surface matching Revio's pastel/coral badges */
+.squircle-coral {
+  background: linear-gradient(135deg, #ff7a6b 0%, #ff5247 100%);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.45), 0 8px 18px -6px rgba(255, 90, 78, 0.45);
+}
+
+.squircle-violet {
+  background: linear-gradient(135deg, #7c74ff 0%, #635bff 100%);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.45), 0 8px 18px -6px rgba(99, 91, 255, 0.45);
+}
+
+.squircle-mint {
+  background: linear-gradient(135deg, #34d399 0%, #10b981 100%);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.45), 0 8px 18px -6px rgba(16, 185, 129, 0.4);
+}
+
+.squircle-lilac {
+  background: linear-gradient(135deg, #ede9fe 0%, #d8ccff 100%);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.75);
 }
 
 @keyframes marquee-scroll {

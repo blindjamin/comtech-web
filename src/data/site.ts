@@ -3,7 +3,7 @@
  *
  * IMPORTANTE: Los valores marcados con [PLACEHOLDER] están pensados para
  * reemplazarse rápidamente en un solo lugar cuando definan el dominio,
- * correo corporativo, WhatsApp oficial o fotos del equipo.
+ * correo corporativo o WhatsApp oficial.
  */
 
 export const SITE_CONFIG = {
@@ -30,9 +30,8 @@ export interface NavLinkItem {
 
 export const NAV_LINKS: NavLinkItem[] = [
   { label: 'Servicios', href: '#servicios' },
+  { label: 'Capacidades', href: '#capacidades' },
   { label: 'A.R.C.A.', href: '#caso-arca' },
-  { label: 'Modalidades', href: '#modalidades' },
-  { label: 'Proceso', href: '#proceso' },
   { label: 'Equipo', href: '#equipo' },
   { label: 'FAQ', href: '#faq' },
 ]
@@ -41,10 +40,7 @@ export interface ServiceItem {
   id: string
   title: string
   description: string
-  tag: string
   tone: 'violet' | 'indigo' | 'coral' | 'mint'
-  span: 'wide' | 'standard'
-  deliverables: string[]
 }
 
 export const SERVICES: ServiceItem[] = [
@@ -52,124 +48,148 @@ export const SERVICES: ServiceItem[] = [
     id: 'web-pwa',
     title: 'Plataformas Web & PWA',
     description:
-      'Aplicaciones web rápidas, instalables en móvil y diseñadas para operación real en terreno o escritorio, construidas con React, Astro y TypeScript.',
-    tag: 'Frontend & Producto',
-    tone: 'violet',
-    span: 'wide',
-    deliverables: ['Interfaces responsivas', 'Experiencia instalable PWA', 'Rendimiento optimizado'],
+      'Aplicaciones instalables y responsivas con React, Astro y TypeScript listas para uso ciudadano o corporativo.',
+    tone: 'mint',
   },
   {
     id: 'custom-govtech',
     title: 'Sistemas a Medida & GovTech',
     description:
-      'Backends modulares con APIs REST documentadas, control de acceso por rol (RBAC), auditoría y paneles operativos para empresas y municipalidades.',
-    tag: 'Backend & Arquitectura',
+      'APIs REST modulares en NestJS, control por rol (RBAC) y paneles operativos con trazabilidad real.',
     tone: 'indigo',
-    span: 'standard',
-    deliverables: ['APIs NestJS / Node.js', 'Control de acceso RBAC', 'Paneles operativos'],
   },
   {
     id: 'ux-product',
     title: 'Diseño UX/UI y Producto',
     description:
-      'Del levantamiento con usuarios al prototipo validado y sistema de diseño consistente, priorizando accesibilidad y baja fricción operativa.',
-    tag: 'Experiencia de Usuario',
+      'Flujos centrados en personas, prototipos validados y accesibilidad aplicada sin fricción.',
     tone: 'coral',
-    span: 'standard',
-    deliverables: ['Flujos validados', 'Sistemas de diseño', 'Accesibilidad WCAG'],
   },
   {
     id: 'security-cloud',
     title: 'Seguridad, QA & Google Cloud',
     description:
-      'Pruebas automatizadas en backend, resguardo de datos personales alineado con la Ley 21.719 y despliegue reproducible en Google Cloud.',
-    tag: 'Calidad & Nube',
-    tone: 'mint',
-    span: 'wide',
-    deliverables: ['Suites de tests unitarios', 'Auditoría y privacidad', 'Despliegue en GCP'],
+      'Pruebas automatizadas, resguardo alineado a la Ley 21.719 y despliegue económico en Cloud Run.',
+    tone: 'violet',
   },
 ]
 
-export interface ArcaModule {
+export interface RevioControlRow {
   id: string
   title: string
-  shortLabel: string
-  summary: string
-  badge: string
-  highlights: string[]
-  stack: string[]
+  subtitle: string
 }
 
+export const REVIO_CONTROL_ROWS: RevioControlRow[] = [
+  {
+    id: 'retiro',
+    title: 'Solicitud de Retiro',
+    subtitle: 'Registro ciudadano con foto y catálogo comunal',
+  },
+  {
+    id: 'panel',
+    title: 'Panel Municipal',
+    subtitle: 'Revisión, mapa de calor y derivación por lotes',
+  },
+  {
+    id: 'marketplace',
+    title: 'Marketplace Vecinal',
+    subtitle: 'Reutilización entre vecinos y Circular Credits',
+  },
+  {
+    id: 'auditoria',
+    title: 'Auditoría & Roles',
+    subtitle: 'ClaveÚnica, RolesGuard y exportación CSV/XLSX',
+  },
+]
+
+export interface RevioPipelineState {
+  id: string
+  label: string
+  detail: string
+}
+
+export const REVIO_PIPELINE_STATES: RevioPipelineState[] = [
+  {
+    id: 'tests',
+    label: '672 Tests OK',
+    detail: 'Suites unitarias verificadas en backend',
+  },
+  {
+    id: 'cloud',
+    label: 'Cloud Run Ready',
+    detail: 'Contenedor Nginx en southamerica-west1',
+  },
+  {
+    id: 'arca',
+    label: 'A.R.C.A. Activo',
+    detail: '76 endpoints REST · Santo Domingo',
+  },
+]
+
+export interface ArcaScreen {
+  id: string
+  label: string
+  kind: 'desktop' | 'mobile'
+  image: string
+  caption: string
+}
+
+export const ARCA_SCREENS: ArcaScreen[] = [
+  {
+    id: 'metricas',
+    label: 'Panel de Métricas',
+    kind: 'desktop',
+    image: '/arca/panel-metricas.jpg',
+    caption:
+      'Indicadores de solicitudes, tiempos de revisión y categorías de residuos para gestión municipal.',
+  },
+  {
+    id: 'solicitudes',
+    label: 'Solicitudes',
+    kind: 'desktop',
+    image: '/arca/panel-solicitudes.jpg',
+    caption:
+      'Flujo de revisión por estados en tiempo real para funcionarios municipales.',
+  },
+  {
+    id: 'derivacion',
+    label: 'Derivación Excel',
+    kind: 'desktop',
+    image: '/arca/panel-derivacion.jpg',
+    caption:
+      'Generación de lotes aprobados para empresa operadora protegiendo los datos del vecino.',
+  },
+  {
+    id: 'app-vecino',
+    label: 'App Vecino PWA',
+    kind: 'mobile',
+    image: '/arca/app-inicio.jpg',
+    caption:
+      'PWA instalable para solicitar retiros, seguir estados y participar en economía circular.',
+  },
+  {
+    id: 'marketplace',
+    label: 'Marketplace',
+    kind: 'mobile',
+    image: '/arca/app-marketplace.jpg',
+    caption:
+      'Intercambio y regalo de enseres entre vecinos antes de convertirse en residuo.',
+  },
+]
+
 export const ARCA_CASE = {
-  eyebrow: 'Producto & Caso de Éxito',
-  title: 'A.R.C.A. — Plataforma municipal de gestión de residuos voluminosos',
-  client: 'Desarrollado para la Ilustre Municipalidad de Santo Domingo',
+  eyebrow: 'Producto Estrella · A.R.C.A.',
+  title: 'Gestión municipal moderna con A.R.C.A.',
+  client: 'Ilustre Municipalidad de Santo Domingo',
   subtitle:
-    'Digitalizamos el ciclo completo de solicitudes ciudadanas, coordinación operativa municipal y economía circular vecinal en una PWA lista para adaptarse a nuevas comunas.',
+    'Plataforma web y PWA desarrollada de punta a punta para digitalizar retiros voluminosos, panel operativo municipal y economía circular vecinal.',
   metrics: [
-    { value: '76', label: 'Endpoints REST en controladores' },
-    { value: '672', label: 'Tests automatizados en backend' },
-    { value: '114+', label: 'Pull Requests integrados' },
-    { value: '22', label: 'Entidades de datos TypeORM' },
+    { value: '76', label: 'Endpoints REST' },
+    { value: '672', label: 'Tests backend' },
+    { value: '114+', label: 'PRs integrados' },
+    { value: '22', label: 'Entidades TypeORM' },
   ],
-  modules: [
-    {
-      id: 'retiros',
-      title: 'Ciclo de Retiros Ciudadanos',
-      shortLabel: 'Ciclo de Retiros',
-      summary:
-        'Flujo guiado desde PWA para que vecinos registren enseres desde catálogo municipal, reciban validación operativa y sigan cada estado hasta completar el retiro.',
-      badge: 'PWA Ciudadana',
-      highlights: [
-        'Registro con fotografía y selección de catálogo comunal',
-        'Seguimiento transparente de estados por solicitud',
-        'Integración de flujo de pago y comprobantes digitales',
-      ],
-      stack: ['React 19', 'TypeScript', 'Tailwind CSS', 'PWA'],
-    },
-    {
-      id: 'panel',
-      title: 'Panel Operativo Municipal',
-      shortLabel: 'Panel Municipal',
-      summary:
-        'Consola administrativa para funcionarios municipales con visualización territorial en mapa, gestión de solicitudes, avisos comunitarios y moderación centralizada.',
-      badge: 'Operación Territorial',
-      highlights: [
-        'Visualización geográfica interactiva con Leaflet',
-        'Gestión de solicitudes, avisos y reportes vecinales',
-        'Exportación de registros e indicadores operativos',
-      ],
-      stack: ['React Router', 'Leaflet', 'NestJS', 'MySQL'],
-    },
-    {
-      id: 'marketplace',
-      title: 'Marketplace Vecinal & Créditos',
-      shortLabel: 'Marketplace Vecinal',
-      summary:
-        'Espacio comunitario para incentivar la reutilización de enseres entre vecinos antes de convertirse en desecho, con chat interno y moderación.',
-      badge: 'Economía Circular',
-      highlights: [
-        'Publicación de artículos y mensajería directa entre usuarios',
-        'Emisión de Circular Credits por participación comunitaria',
-        'Sistema de denuncias y moderación municipal integrada',
-      ],
-      stack: ['Chat Interno', 'TypeORM', '24 Migraciones'],
-    },
-    {
-      id: 'seguridad',
-      title: 'Seguridad, Roles & Auditoría',
-      shortLabel: 'Seguridad & Auditoría',
-      summary:
-        'Arquitectura pensada para entorno público: flujo de autenticación con ClaveÚnica, control granular por rol y trazabilidad exportable de acciones administrativas.',
-      badge: 'Arquitectura Verificada',
-      highlights: [
-        'Flujo de sesión con ClaveÚnica y RolesGuard en rutas críticas',
-        'Módulo de auditoría con exportación CSV y XLSX',
-        'Diseño guiado por principios de la Ley 21.719 de datos personales',
-      ],
-      stack: ['ClaveÚnica', 'RolesGuard', '672 Tests', 'Google Cloud'],
-    },
-  ] as ArcaModule[],
 }
 
 export interface EngagementModel {
@@ -190,13 +210,13 @@ export const ENGAGEMENT_MODELS: EngagementModel[] = [
     audience: 'Empresas y Organizaciones',
     title: 'Desarrollo de Software a Medida',
     description:
-      'Construimos plataformas web, sistemas internos y APIs desde cero adaptadas a tu operación, con entregas iterativas y código 100% tuyo.',
+      'Construimos plataformas web, sistemas internos y APIs adaptadas a tu operación, con entregas iterativas y código 100% tuyo.',
     featured: false,
     ctaLabel: 'Cotizar proyecto a medida',
     ctaTopic: 'Software a Medida',
     points: [
       'Levantamiento técnico, UX/UI y arquitectura antes de programar',
-      'Sprints quincenales con avances verificables en ambiente de pruebas',
+      'Sprints quincenales con avances verificables en ambiente real',
       'Propiedad total del código fuente, repositorio y documentación',
       'Despliegue optimizado en Google Cloud según tu presupuesto',
     ],
@@ -206,15 +226,15 @@ export const ENGAGEMENT_MODELS: EngagementModel[] = [
     audience: 'Municipalidades y Sector Público',
     title: 'Implementar A.R.C.A. en tu Comuna',
     description:
-      'Lleva una plataforma probada en operación municipal para digitalizar retiros voluminosos, atención vecinal y trazabilidad ambiental en tu municipio.',
+      'Lleva una plataforma probada en operación municipal para digitalizar retiros voluminosos, atención vecinal y trazabilidad ambiental.',
     badge: 'Probado en Santo Domingo',
     featured: true,
     ctaLabel: 'Solicitar demo municipal',
     ctaTopic: 'Demo A.R.C.A. (Municipalidad)',
     points: [
-      'Adaptación de catálogo de residuos, tarifas y flujos locales',
+      'Adaptación de catálogo de residuos, tarifas y flujos comunales',
       'Panel operativo municipal con mapas, auditoría CSV/XLSX y roles',
-      'Integración preparada para ClaveÚnica y protección de datos',
+      'Integración preparada para ClaveÚnica y Ley 21.719',
       'Acompañamiento técnico de puesta en marcha y capacitación',
     ],
   },
@@ -231,25 +251,25 @@ export const PROCESS_STEPS: ProcessStep[] = [
     number: '01',
     title: 'Descubrimiento',
     description:
-      'Entendemos tu operación real, usuarios y restricciones normativas o técnicas antes de escribir la primera línea de código.',
+      'Entendemos tu operación real, usuarios y restricciones antes de escribir la primera línea.',
   },
   {
     number: '02',
     title: 'Arquitectura & UX',
     description:
-      'Definimos flujos navegables, modelo de datos, contratos de API y criterios de seguridad con entregables visibles desde el inicio.',
+      'Definimos flujos navegables, modelo de datos y criterios de seguridad con entregables visibles.',
   },
   {
     number: '03',
     title: 'Sprints + QA',
     description:
-      'Iteramos con metodología Scrum, Pull Requests revisados por pares y pruebas automatizadas para mantener calidad sin deuda oculta.',
+      'Iteramos con Scrum, revisiones de código y pruebas automatizadas sin deuda oculta.',
   },
   {
     number: '04',
     title: 'Google Cloud & Handover',
     description:
-      'Publicamos en la nube con HTTPS, monitoreo de salud y entregamos documentación técnica completa para que operes con autonomía.',
+      'Publicamos con HTTPS, monitoreo de salud y documentación técnica completa.',
   },
 ]
 
@@ -272,8 +292,7 @@ export interface TeamMember {
   role: string
   focus: string
   accent: 'violet' | 'indigo' | 'mint' | 'coral' | 'slate'
-  // [PLACEHOLDER] Agrega aquí la ruta local (ej. '/team/benjamin.jpg') cuando tengan fotos reales
-  photo?: string
+  photo: string
 }
 
 export const TEAM_MEMBERS: TeamMember[] = [
@@ -281,36 +300,41 @@ export const TEAM_MEMBERS: TeamMember[] = [
     name: 'Benjamín Paicil',
     initials: 'BP',
     role: 'Scrum Master · Seguridad & Panel',
-    focus: 'Coordinación ágil, arquitectura de paneles administrativos, endurecimiento de seguridad y despliegue en la nube.',
+    focus: 'Coordinación ágil, paneles administrativos y despliegue seguro en la nube.',
     accent: 'violet',
+    photo: '/team/benjamin.webp',
   },
   {
     name: 'Miguel Segovia',
     initials: 'MS',
     role: 'Product Owner · Seguridad',
-    focus: 'Definición de alcance y prioridades de negocio, modelamiento funcional y revisión de controles de seguridad.',
+    focus: 'Visión de producto, priorización de alcance y controles de seguridad.',
     accent: 'indigo',
+    photo: '/team/miguel.webp',
   },
   {
     name: 'Maximiliano López',
     initials: 'ML',
     role: 'Desarrollo Front-End',
-    focus: 'Construcción de interfaces web y PWAs responsivas con React, TypeScript y foco en fluidez de uso.',
+    focus: 'Interfaces web y PWAs responsivas en React, TypeScript y movimiento fluido.',
     accent: 'mint',
+    photo: '/team/maximiliano.webp',
   },
   {
     name: 'Javier Figueroa',
     initials: 'JF',
     role: 'Desarrollo Back-End',
-    focus: 'Diseño de APIs REST, modelamiento relacional, migraciones y cobertura de pruebas automatizadas.',
+    focus: 'APIs REST en NestJS, bases de datos relacionales y suites de tests.',
     accent: 'coral',
+    photo: '/team/javier.webp',
   },
   {
     name: 'Ana Araya',
     initials: 'AA',
     role: 'Diseño UX/UI & QA',
-    focus: 'Investigación con usuarios, diseño de experiencia e interfaz y aseguramiento continuo de calidad.',
+    focus: 'Investigación con usuarios, sistemas de diseño y aseguramiento de calidad.',
     accent: 'slate',
+    photo: '/team/ana.webp',
   },
 ]
 

@@ -12,8 +12,9 @@ import {
   SITE_CONFIG,
   type ContactTopic,
 } from '../data/site'
+import { BlurReveal } from './RevioMotion'
 
-const easeOutExpo = [0.22, 1, 0.36, 1] as const
+const EASE_OUT_EXPO = [0.22, 1, 0.36, 1] as const
 
 export function ContactSection() {
   const [topic, setTopic] = useState<ContactTopic>(CONTACT_TOPICS[0])
@@ -101,20 +102,8 @@ export function ContactSection() {
         id="contacto"
         className="relative bg-black text-white py-20 md:py-28 overflow-hidden"
       >
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-28 right-1/4 h-[340px] w-[520px] rounded-full bg-[#635BFF]/16 blur-[120px]"
-        />
-
         <div className="relative max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          {/* Left: CTA & Direct Channels */}
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.5, ease: easeOutExpo }}
-            className="lg:col-span-5"
-          >
+          <BlurReveal className="lg:col-span-5">
             <div className="inline-flex items-center gap-2 text-sm font-medium text-[#A78BFA]">
               <CheckCircle size={16} weight="fill" aria-hidden="true" />
               <span>Contacto directo</span>
@@ -179,16 +168,15 @@ export function ContactSection() {
             </div>
 
             <p className="mt-5 text-xs text-zinc-500">
-              {SITE_CONFIG.responseSla}. Los canales de correo y WhatsApp están configurados como placeholders editables en <code className="text-zinc-300">src/data/site.ts</code>.
+              {SITE_CONFIG.responseSla}. Canales editables en <code className="text-zinc-300">src/data/site.ts</code>.
             </p>
-          </motion.div>
+          </BlurReveal>
 
-          {/* Right: Interactive Form Card */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, y: 20, filter: 'blur(6px)' }}
+            whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
             viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.55, delay: 0.08, ease: easeOutExpo }}
+            transition={{ duration: 0.6, delay: 0.08, ease: EASE_OUT_EXPO }}
             className="lg:col-span-7 rounded-3xl bg-[#0C0C10] border border-white/12 p-6 sm:p-9"
           >
             {submitted ? (
