@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 import { MotionConfig, motion, useScroll, useTransform } from 'motion/react'
 import { ArrowRight, CheckCircle, CloudCheck, IdentificationCard } from '@phosphor-icons/react'
-import { SITE_CONFIG } from '../data/site'
+import { SITE_CONFIG, asset } from '../data/site'
 import { TiltCard, WordReveal } from './RevioMotion'
 import { BrandCube } from './BrandCube'
 
@@ -151,7 +151,7 @@ export function Hero() {
                     </div>
                   </div>
                   <img
-                    src="/arca/arca-logo-dark.svg"
+                    src={asset('/arca/arca-logo-dark.svg')}
                     alt="Logotipo de A.R.C.A."
                     className="h-6 w-auto object-contain"
                   />
@@ -201,7 +201,7 @@ export function Hero() {
             >
               <div className="rounded-[24px] bg-white text-[#111113] overflow-hidden shadow-[0_30px_80px_-18px_rgba(99,91,255,0.65)]">
                 <div className="bg-gradient-to-r from-[#F3F0FF] via-[#EDE9FE] to-[#F9F8FF] px-6 py-4 flex items-center gap-3">
-                  <img src="/arca/arca-isotipo.svg" alt="" className="h-10 w-10 rounded-xl" />
+                  <img src={asset('/arca/arca-isotipo.svg')} alt="" className="h-10 w-10 rounded-xl" />
                   <div>
                     <p className="text-sm font-semibold tracking-[-0.01em]">A.R.C.A. Municipal</p>
                     <p className="text-xs text-[#52525B]">Santo Domingo</p>

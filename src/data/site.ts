@@ -6,6 +6,10 @@
  * correo corporativo o WhatsApp oficial.
  */
 
+/** Antepone la ruta base del sitio (p. ej. /comtech-web en GitHub Pages) a un asset de public/ */
+export const asset = (path: string): string =>
+  `${import.meta.env.BASE_URL.replace(/\/$/, '')}${path}`
+
 export const SITE_CONFIG = {
   brandName: 'COMTech',
   tagline: 'Estudio de Ingeniería de Software',
@@ -140,7 +144,7 @@ export const ARCA_SCREENS: ArcaScreen[] = [
     id: 'metricas',
     label: 'Panel de Métricas',
     kind: 'desktop',
-    image: '/arca/panel-metricas.jpg',
+    image: asset('/arca/panel-metricas.jpg'),
     caption:
       'Indicadores de solicitudes, tiempos de revisión y categorías de residuos para gestión municipal.',
   },
@@ -148,7 +152,7 @@ export const ARCA_SCREENS: ArcaScreen[] = [
     id: 'solicitudes',
     label: 'Solicitudes',
     kind: 'desktop',
-    image: '/arca/panel-solicitudes.jpg',
+    image: asset('/arca/panel-solicitudes.jpg'),
     caption:
       'Flujo de revisión por estados en tiempo real para funcionarios municipales.',
   },
@@ -156,7 +160,7 @@ export const ARCA_SCREENS: ArcaScreen[] = [
     id: 'derivacion',
     label: 'Derivación Excel',
     kind: 'desktop',
-    image: '/arca/panel-derivacion.jpg',
+    image: asset('/arca/panel-derivacion.jpg'),
     caption:
       'Generación de lotes aprobados para empresa operadora protegiendo los datos del vecino.',
   },
@@ -164,7 +168,7 @@ export const ARCA_SCREENS: ArcaScreen[] = [
     id: 'app-vecino',
     label: 'App Vecino PWA',
     kind: 'mobile',
-    image: '/arca/app-inicio.jpg',
+    image: asset('/arca/app-inicio.jpg'),
     caption:
       'PWA instalable para solicitar retiros, seguir estados y participar en economía circular.',
   },
@@ -172,7 +176,7 @@ export const ARCA_SCREENS: ArcaScreen[] = [
     id: 'marketplace',
     label: 'Marketplace',
     kind: 'mobile',
-    image: '/arca/app-marketplace.jpg',
+    image: asset('/arca/app-marketplace.jpg'),
     caption:
       'Intercambio y regalo de enseres entre vecinos antes de convertirse en residuo.',
   },
@@ -302,7 +306,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     role: 'Scrum Master · Seguridad & Panel',
     focus: 'Coordinación ágil, paneles administrativos y despliegue seguro en la nube.',
     accent: 'violet',
-    photo: '/team/benjamin.webp',
+    photo: asset('/team/benjamin.webp'),
   },
   {
     name: 'Miguel Segovia',
@@ -310,7 +314,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     role: 'Product Owner · Seguridad',
     focus: 'Visión de producto, priorización de alcance y controles de seguridad.',
     accent: 'indigo',
-    photo: '/team/miguel.webp',
+    photo: asset('/team/miguel.webp'),
   },
   {
     name: 'Maximiliano López',
@@ -318,7 +322,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     role: 'Desarrollo Front-End',
     focus: 'Interfaces web y PWAs responsivas en React, TypeScript y movimiento fluido.',
     accent: 'mint',
-    photo: '/team/maximiliano.webp',
+    photo: asset('/team/maximiliano.webp'),
   },
   {
     name: 'Javier Figueroa',
@@ -326,7 +330,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     role: 'Desarrollo Back-End',
     focus: 'APIs REST en NestJS, bases de datos relacionales y suites de tests.',
     accent: 'coral',
-    photo: '/team/javier.webp',
+    photo: asset('/team/javier.webp'),
   },
   {
     name: 'Ana Araya',
@@ -334,7 +338,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     role: 'Diseño UX/UI & QA',
     focus: 'Investigación con usuarios, sistemas de diseño y aseguramiento de calidad.',
     accent: 'slate',
-    photo: '/team/ana.webp',
+    photo: asset('/team/ana.webp'),
   },
 ]
 

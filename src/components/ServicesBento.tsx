@@ -6,7 +6,7 @@ import {
   Code,
   Palette,
 } from '@phosphor-icons/react'
-import { SERVICES, type ServiceItem } from '../data/site'
+import { SERVICES, type ServiceItem, asset } from '../data/site'
 import { BlurReveal } from './RevioMotion'
 import { TwoToneHeading } from './TwoToneHeading'
 
@@ -114,7 +114,7 @@ export function ServicesBento() {
               >
                 <div className="rounded-t-[20px] overflow-hidden bg-white">
                   <img
-                    src="/arca/app-solicitud.jpg"
+                    src={asset('/arca/app-solicitud.jpg')}
                     alt="Pantalla móvil de nueva solicitud en A.R.C.A."
                     loading="lazy"
                     className="w-full h-[270px] object-cover object-top"

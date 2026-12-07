@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { AnimatePresence, MotionConfig, motion } from 'motion/react'
 import { ArrowRight, ArrowUpRight, CheckCircle } from '@phosphor-icons/react'
-import { ARCA_CASE, ARCA_SCREENS } from '../data/site'
+import { ARCA_CASE, ARCA_SCREENS, asset } from '../data/site'
 import { BlurReveal } from './RevioMotion'
 import { TwoToneHeading } from './TwoToneHeading'
 
@@ -101,7 +101,7 @@ export function CaseStudyArca() {
                 <div className="flex items-center gap-4 min-w-0">
                   <div className="h-13 w-13 rounded-2xl bg-[#18291F] border border-white/10 flex items-center justify-center shrink-0 p-2">
                     <img
-                      src="/arca/arca-isotipo.svg"
+                      src={asset('/arca/arca-isotipo.svg')}
                       alt="Isotipo de A.R.C.A."
                       className="h-8 w-8 object-contain"
                     />
