@@ -2,6 +2,7 @@ import { MotionConfig, motion } from 'motion/react'
 import { CheckCircle } from '@phosphor-icons/react'
 import { TEAM_MEMBERS } from '../data/site'
 import { BlurReveal } from './RevioMotion'
+import { TwoToneHeading } from './TwoToneHeading'
 
 const EASE_OUT_EXPO = [0.22, 1, 0.36, 1] as const
 
@@ -13,14 +14,12 @@ export function TeamSection() {
         className="bg-white text-[#111113] py-20 md:py-28 border-t border-zinc-100"
       >
         <div className="max-w-7xl mx-auto px-6">
-          <BlurReveal className="max-w-2xl">
+          <BlurReveal className="max-w-3xl">
             <div className="inline-flex items-center gap-2 text-sm font-medium text-[#635BFF]">
               <CheckCircle size={16} weight="fill" aria-hidden="true" />
               <span>Equipo COMTech</span>
             </div>
-            <h2 className="mt-3 text-3xl sm:text-5xl font-semibold tracking-[-0.03em] leading-[1.08] text-[#111113]">
-              Cinco especialistas, un solo equipo de punta a punta.
-            </h2>
+            <TwoToneHeading text="Cinco especialistas, un solo equipo de punta a punta." dimLastWords={4} />
             <p className="mt-4 text-base sm:text-lg text-[#52525B] leading-relaxed">
               Trabajas directamente con quienes diseñan, programan, prueban y despliegan tu plataforma.
             </p>
@@ -38,7 +37,8 @@ export function TeamSection() {
                   delay: idx * 0.06,
                   ease: EASE_OUT_EXPO,
                 }}
-                className="group rounded-[28px] bg-[#F5F5F7] p-3 pb-6 flex flex-col justify-between transition-shadow duration-200 hover:shadow-[0_18px_40px_-24px_rgba(17,17,19,0.16)]"
+                whileHover={{ y: -8 }}
+                className="group rounded-[28px] bg-[#F5F5F7] p-3 pb-6 flex flex-col justify-between transition-shadow duration-300 hover:shadow-[0_30px_60px_-30px_rgba(99,91,255,0.45)]"
               >
                 <div>
                   <div className="aspect-square w-full rounded-[22px] overflow-hidden bg-zinc-200">
@@ -46,7 +46,7 @@ export function TeamSection() {
                       src={member.photo}
                       alt={member.name}
                       loading="lazy"
-                      className="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                      className="h-full w-full object-cover object-top transition-all duration-500 ease-out group-hover:scale-[1.06]"
                     />
                   </div>
 

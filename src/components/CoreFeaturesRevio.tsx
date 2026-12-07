@@ -11,6 +11,7 @@ import {
 } from '@phosphor-icons/react'
 import { REVIO_CONTROL_ROWS, REVIO_PIPELINE_STATES } from '../data/site'
 import { BlurReveal } from './RevioMotion'
+import { TwoToneHeading } from './TwoToneHeading'
 
 const EASE_OUT_EXPO = [0.22, 1, 0.36, 1] as const
 
@@ -47,14 +48,12 @@ export function CoreFeaturesRevio() {
     <MotionConfig reducedMotion="user">
       <section id="capacidades" className="bg-white text-[#111113] py-20 md:py-28">
         <div className="max-w-7xl mx-auto px-6">
-          <BlurReveal className="max-w-2xl">
+          <BlurReveal className="max-w-3xl">
             <div className="inline-flex items-center gap-2 text-sm font-medium text-[#635BFF]">
               <CheckCircle size={16} weight="fill" aria-hidden="true" />
               <span>Capacidades Clave</span>
             </div>
-            <h2 className="mt-3 text-3xl sm:text-5xl font-semibold tracking-[-0.03em] leading-[1.08] text-[#111113]">
-              Control total desde el código hasta la nube.
-            </h2>
+            <TwoToneHeading text="Control total desde el código hasta la nube." dimLastWords={3} />
           </BlurReveal>
 
           {/* Exact Revio 2-giant-visual-stage layout */}

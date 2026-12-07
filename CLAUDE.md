@@ -19,7 +19,7 @@ Guía de contexto, arquitectura y reglas de trabajo para Claude Code en el repos
 - **Framework:** **Astro 5** (`output: 'static'` en `astro.config.mjs`, `ClientRouter` en `src/layouts/Layout.astro`).
 - **Islas interactivas:** **React 19** (`@astrojs/react`).
   - Componentes sobre el pliegue (`Navbar`, `Hero`) usan `client:load`.
-  - Secciones bajo el pliegue (`ServicesBento`, `CoreFeaturesRevio`, `CaseStudyArca`, `EngagementModels`, `ProcessSection`, `TeamSection`, `FaqSection`, `ContactSection`) usan `client:visible`.
+  - Secciones bajo el pliegue (`ServicesBento`, `StackOrbit`, `CoreFeaturesRevio`, `CaseStudyArca`, `EngagementModels`, `ProcessSection`, `TeamSection`, `FaqSection`, `ContactSection`) usan `client:visible`.
   - El footer (`Footer.astro`) es estático sin JS.
 - **Estilos:** **Tailwind CSS v4** mediante `@tailwindcss/vite` en `astro.config.mjs` y `@import "tailwindcss";` + `@theme` en `src/styles/global.css`.
   - **NO** instalar `@astrojs/tailwind` ni agregar `postcss.config.js` de Tailwind v3.
@@ -58,21 +58,24 @@ npm.cmd run preview    # Previsualizar dist/ en local
   - `SITE_CONFIG`: correo, WhatsApp, ubicación, GitHub y `PUBLIC_CONTACT_ENDPOINT`.
   - `SERVICES`, `REVIO_CONTROL_ROWS`, `REVIO_PIPELINE_STATES`, `ARCA_CASE`, `ARCA_SCREENS`, `ENGAGEMENT_MODELS`, `PROCESS_STEPS`, `TECH_STACK`, `TEAM_MEMBERS`, `FAQ_ITEMS`, `CONTACT_TOPICS`.
 - `src/components/BrandMark.tsx` — **Logo temporal desacoplado** (3 cuadrados geométricos + wordmark `COMTech`). Cuando exista el rediseño oficial, reemplazar únicamente este archivo y `public/favicon.svg`.
-- `src/components/RevioMotion.tsx` — Primitivas de animación `BlurReveal` (entrada blur-to-sharp) y `TiltCard` (perspectiva 3D reactiva al puntero con brillo).
+- `src/components/RevioMotion.tsx` — Primitivas de animación `BlurReveal` (entrada blur-to-sharp), `WordReveal` (titular palabra por palabra) y `TiltCard` (perspectiva 3D reactiva al puntero con brillo).
+- `src/components/TwoToneHeading.tsx` — Titular de sección en dos tonos (negro + gris) con `WordReveal`; usarlo en toda sección nueva.
+- `src/components/BrandCube.tsx` — Cubo 3D CSS de marca que gira con el scroll en el Hero.
 - `src/styles/global.css` — Tokens `@theme`, superficies `.surface-revio-card`, squircles `.squircle-*` y marquee CSS `.animate-marquee`.
 - `src/layouts/Layout.astro` — Head SEO en español, Open Graph, JSON-LD `Organization`, fuentes autoalojadas y `<ClientRouter />`.
 - **Secciones en orden (`src/pages/index.astro`):**
   1. `src/components/Navbar.tsx`
   2. `src/components/Hero.tsx`
   3. `src/components/ServicesBento.tsx`
-  4. `src/components/CoreFeaturesRevio.tsx`
-  5. `src/components/CaseStudyArca.tsx`
-  6. `src/components/EngagementModels.tsx`
-  7. `src/components/ProcessSection.tsx`
-  8. `src/components/TeamSection.tsx`
-  9. `src/components/FaqSection.tsx`
-  10. `src/components/ContactSection.tsx`
-  11. `src/components/Footer.astro`
+  4. `src/components/StackOrbit.tsx` (fichas del stack flotando con paralaje)
+  5. `src/components/CoreFeaturesRevio.tsx`
+  6. `src/components/CaseStudyArca.tsx`
+  7. `src/components/EngagementModels.tsx` (incluye banda CTA menta)
+  8. `src/components/ProcessSection.tsx`
+  9. `src/components/TeamSection.tsx`
+  10. `src/components/FaqSection.tsx`
+  11. `src/components/ContactSection.tsx`
+  12. `src/components/Footer.astro`
 - **Assets reales en `public/`:**
   - `public/arca/` — Logos SVG oficiales (`arca-logo-dark.svg`, `arca-isotipo.svg`) y capturas reales del panel municipal y la app vecinal (`panel-*.jpg`, `app-*.jpg`).
   - `public/team/` — Retratos cuadrados optimizados en `.webp` sin texto superpuesto de los 5 integrantes (`benjamin.webp`, `miguel.webp`, `maximiliano.webp`, `javier.webp`, `ana.webp`).
