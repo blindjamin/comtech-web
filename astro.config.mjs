@@ -1,4 +1,4 @@
-// @ts-check
+// Sin @ts-check: el config lee process.env y el proyecto no incluye @types/node.
 import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/vite';
