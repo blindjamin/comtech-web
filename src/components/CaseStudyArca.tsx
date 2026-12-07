@@ -3,6 +3,7 @@ import { AnimatePresence, MotionConfig, motion } from 'motion/react'
 import { ArrowRight, ArrowUpRight, CheckCircle } from '@phosphor-icons/react'
 import { ARCA_CASE, ARCA_SCREENS } from '../data/site'
 import { BlurReveal } from './RevioMotion'
+import { TwoToneHeading } from './TwoToneHeading'
 
 const EASE_OUT_EXPO = [0.22, 1, 0.36, 1] as const
 
@@ -25,9 +26,7 @@ export function CaseStudyArca() {
                 <CheckCircle size={16} weight="fill" aria-hidden="true" />
                 <span>{ARCA_CASE.eyebrow}</span>
               </div>
-              <h2 className="mt-3 text-3xl sm:text-5xl font-semibold tracking-[-0.03em] leading-[1.08] text-[#111113]">
-                {ARCA_CASE.title}
-              </h2>
+              <TwoToneHeading text={ARCA_CASE.title} dimLastWords={2} size="md" />
               <p className="mt-4 text-base sm:text-lg text-[#52525B] leading-relaxed">
                 {ARCA_CASE.subtitle}
               </p>
@@ -45,7 +44,7 @@ export function CaseStudyArca() {
                       }),
                     )
                   }}
-                  className="inline-flex items-center gap-2 rounded-lg bg-[#635BFF] hover:bg-[#5348F5] px-5 py-3 text-sm font-medium text-white transition-colors"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#635BFF] hover:bg-[#5348F5] px-5 py-3 text-sm font-medium text-white transition-colors"
                 >
                   <span>Solicitar demo municipal</span>
                   <ArrowRight size={15} weight="bold" aria-hidden="true" />

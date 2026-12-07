@@ -8,6 +8,7 @@ import {
 } from '@phosphor-icons/react'
 import { SERVICES, type ServiceItem } from '../data/site'
 import { BlurReveal } from './RevioMotion'
+import { TwoToneHeading } from './TwoToneHeading'
 
 const EASE_OUT_EXPO = [0.22, 1, 0.36, 1] as const
 
@@ -47,14 +48,12 @@ export function ServicesBento() {
     <MotionConfig reducedMotion="user">
       <section id="servicios" className="bg-white text-[#111113] py-24 md:py-32">
         <div className="max-w-7xl mx-auto px-6">
-          <BlurReveal className="max-w-2xl">
+          <BlurReveal className="max-w-3xl">
             <div className="inline-flex items-center gap-2 text-sm font-medium text-[#635BFF]">
               <CheckCircle size={16} weight="fill" aria-hidden="true" />
               <span>Servicios</span>
             </div>
-            <h2 className="mt-3 text-3xl sm:text-5xl font-semibold tracking-[-0.03em] leading-[1.08] text-[#111113]">
-              Ingeniería pensada para operar en el mundo real.
-            </h2>
+            <TwoToneHeading text="Ingeniería pensada para operar en el mundo real." dimLastWords={4} />
           </BlurReveal>
 
           {/* Revio-style borderless soft #F5F5F7 bento grid + real ARCA mobile preview tile */}

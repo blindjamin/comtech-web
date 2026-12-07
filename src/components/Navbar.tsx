@@ -22,7 +22,7 @@ export function Navbar() {
       <header
         className={`fixed top-0 inset-x-0 z-50 transition-colors duration-300 ${
           scrolled || mobileOpen
-            ? 'glass-surface bg-black/80 backdrop-blur-md border-b border-white/10'
+            ? 'glass-surface bg-black/85 backdrop-blur-xl border-b border-white/10'
             : 'bg-transparent border-b border-transparent'
         }`}
       >
@@ -53,7 +53,7 @@ export function Navbar() {
           <div className="flex items-center gap-3">
             <a
               href="#contacto"
-              className="hidden sm:inline-flex items-center gap-2 rounded-lg bg-[#635BFF] hover:bg-[#5348F5] px-4 py-2 text-sm font-medium text-white transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
+              className="hidden sm:inline-flex items-center gap-2 rounded-full bg-white hover:bg-zinc-200 px-4.5 py-2 text-sm font-semibold text-black transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#635BFF]"
             >
               <span>Hablemos</span>
               <ArrowRight size={15} weight="bold" aria-hidden="true" />
@@ -103,7 +103,7 @@ export function Navbar() {
                 <a
                   href="#contacto"
                   onClick={() => setMobileOpen(false)}
-                  className="mt-2 inline-flex items-center justify-center gap-2 rounded-lg bg-[#635BFF] hover:bg-[#5348F5] px-4 py-3 text-sm font-medium text-white"
+                  className="mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-[#635BFF] hover:bg-[#5348F5] px-4 py-3 text-sm font-medium text-white"
                 >
                   <span>Hablemos</span>
                   <ArrowRight size={16} weight="bold" aria-hidden="true" />

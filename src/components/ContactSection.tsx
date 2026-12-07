@@ -13,6 +13,7 @@ import {
   type ContactTopic,
 } from '../data/site'
 import { BlurReveal } from './RevioMotion'
+import { TwoToneHeading } from './TwoToneHeading'
 
 const EASE_OUT_EXPO = [0.22, 1, 0.36, 1] as const
 
@@ -108,9 +109,7 @@ export function ContactSection() {
               <CheckCircle size={16} weight="fill" aria-hidden="true" />
               <span>Contacto directo</span>
             </div>
-            <h2 className="mt-3 text-3xl sm:text-5xl font-semibold tracking-[-0.03em] leading-[1.08] text-white">
-              Conversemos sobre tu próximo proyecto.
-            </h2>
+            <TwoToneHeading text="Conversemos sobre tu próximo proyecto." dimLastWords={2} tone="dark" size="md" />
             <p className="mt-4 text-base text-zinc-400 leading-relaxed">
               Cuéntanos qué necesitas resolver — ya sea una demo de A.R.C.A. para tu municipalidad o un desarrollo a medida para tu empresa.
             </p>
@@ -206,7 +205,7 @@ export function ContactSection() {
                   </a>
                   <a
                     href={buildMailtoHref()}
-                    className="inline-flex items-center gap-2 rounded-lg bg-[#635BFF] hover:bg-[#5348F5] px-5 py-3 text-sm font-medium text-white transition-colors"
+                    className="inline-flex items-center gap-2 rounded-full bg-[#635BFF] hover:bg-[#5348F5] px-5 py-3 text-sm font-medium text-white transition-colors"
                   >
                     <EnvelopeSimple size={18} weight="bold" aria-hidden="true" />
                     <span>Abrir en correo</span>
@@ -329,7 +328,7 @@ export function ContactSection() {
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="inline-flex items-center gap-2 rounded-lg bg-[#635BFF] hover:bg-[#5348F5] disabled:opacity-60 px-6 py-3.5 text-sm font-medium text-white transition-colors"
+                    className="inline-flex items-center gap-2 rounded-full bg-[#635BFF] hover:bg-[#5348F5] disabled:opacity-60 px-6 py-3.5 text-sm font-medium text-white transition-colors"
                   >
                     <span>{submitting ? 'Enviando...' : 'Preparar envío'}</span>
                     <PaperPlaneTilt size={16} weight="bold" aria-hidden="true" />

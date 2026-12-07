@@ -3,6 +3,7 @@ import { AnimatePresence, MotionConfig, motion } from 'motion/react'
 import { ArrowRight, CaretDown, CheckCircle } from '@phosphor-icons/react'
 import { FAQ_ITEMS } from '../data/site'
 import { BlurReveal } from './RevioMotion'
+import { TwoToneHeading } from './TwoToneHeading'
 
 const EASE_OUT_EXPO = [0.22, 1, 0.36, 1] as const
 
@@ -21,9 +22,7 @@ export function FaqSection() {
               <CheckCircle size={16} weight="fill" aria-hidden="true" />
               <span>Preguntas frecuentes</span>
             </div>
-            <h2 className="mt-3 text-3xl sm:text-4xl font-semibold tracking-[-0.03em] leading-[1.1] text-[#111113]">
-              Respuestas directas antes de conversar.
-            </h2>
+            <TwoToneHeading text="Respuestas directas antes de conversar." dimLastWords={3} size="md" />
             <p className="mt-4 text-base text-[#52525B] leading-relaxed">
               Si tienes dudas sobre plazos, propiedad intelectual o cómo adaptar A.R.C.A. en tu comuna, aquí resumimos lo más habitual.
             </p>

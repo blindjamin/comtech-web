@@ -100,3 +100,37 @@ export function TiltCard({ children, className = '' }: TiltCardProps) {
     </div>
   )
 }
+
+interface WordRevealProps {
+  text: string
+  className?: string
+  delay?: number
+  /** Si es true, anima al entrar en pantalla; si no, al montar */
+  inView?: boolean
+}
+
+/**
+ * Titular que aparece palabra por palabra, de borroso a nítido (estilo Revio).
+ */
+export function WordReveal({ text, className = '', delay = 0, inView = false }: WordRevealProps) {
+  const words = text.split(' ')
+  const target = { opacity: 1, y: 0, filter: 'blur(0px)' }
+  return (
+    <span className={className}>
+      {words.map((word, i) => (
+        <motion.span
+          key={`${word}-${i}`}
+          initial={{ opacity: 0, y: '0.35em', filter: 'blur(12px)' }}
+          {...(inView
+            ? { whileInView: target, viewport: { once: true, amount: 0.15 } }
+            : { animate: target })}
+          transition={{ duration: 0.8, delay: delay + i * 0.07, ease: EASE_OUT_EXPO }}
+          className="inline-block will-change-transform"
+        >
+          {word}
+          {i < words.length - 1 ? ' ' : ''}
+        </motion.span>
+      ))}
+    </span>
+  )
+}

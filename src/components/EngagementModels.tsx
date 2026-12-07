@@ -2,6 +2,7 @@ import { MotionConfig, motion } from 'motion/react'
 import { ArrowRight, Check, CheckCircle } from '@phosphor-icons/react'
 import { ENGAGEMENT_MODELS } from '../data/site'
 import { BlurReveal } from './RevioMotion'
+import { TwoToneHeading } from './TwoToneHeading'
 
 const EASE_OUT_EXPO = [0.22, 1, 0.36, 1] as const
 
@@ -13,14 +14,12 @@ export function EngagementModels() {
         className="bg-white text-[#111113] py-20 md:py-24 border-t border-zinc-100"
       >
         <div className="max-w-7xl mx-auto px-6">
-          <BlurReveal className="max-w-2xl">
+          <BlurReveal className="max-w-3xl">
             <div className="inline-flex items-center gap-2 text-sm font-medium text-[#635BFF]">
               <CheckCircle size={16} weight="fill" aria-hidden="true" />
               <span>Cómo colaborar</span>
             </div>
-            <h2 className="mt-3 text-3xl sm:text-5xl font-semibold tracking-[-0.03em] leading-[1.08] text-[#111113]">
-              Dos caminos claros según tu desafío.
-            </h2>
+            <TwoToneHeading text="Dos caminos claros según tu desafío." dimLastWords={3} />
             <p className="mt-4 text-base sm:text-lg text-[#52525B] leading-relaxed">
               Construimos software a medida desde cero o adaptamos A.R.C.A. para tu comuna, definiendo el alcance contigo antes de cotizar.
             </p>
@@ -118,7 +117,7 @@ export function EngagementModels() {
                           .getElementById('contacto')
                           ?.scrollIntoView({ behavior: 'smooth' })
                       }}
-                      className={`inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-lg px-6 py-3.5 text-sm font-medium transition-colors ${
+                      className={`inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold transition-colors ${
                         isFeatured
                           ? 'bg-[#635BFF] hover:bg-[#5348F5] text-white'
                           : 'bg-[#111113] hover:bg-zinc-800 text-white'
@@ -132,6 +131,26 @@ export function EngagementModels() {
               )
             })}
           </div>
+
+          {/* Banda CTA menta (motivo Revio) */}
+          <motion.div
+            initial={{ opacity: 0, y: 20, filter: 'blur(6px)' }}
+            whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-10 rounded-[22px] bg-[#D1FAE5] px-6 py-5 flex flex-col sm:flex-row items-center justify-center gap-4 text-center"
+          >
+            <p className="text-sm sm:text-base font-medium text-[#064E3B]">
+              Diseño, código, QA y nube en un solo equipo, con avances visibles cada sprint.
+            </p>
+            <a
+              href="#contacto"
+              className="inline-flex items-center gap-2 rounded-full bg-[#111113] hover:bg-zinc-800 px-5 py-2.5 text-sm font-semibold text-white transition-colors"
+            >
+              <span>Cotizar proyecto</span>
+              <ArrowRight size={15} weight="bold" aria-hidden="true" />
+            </a>
+          </motion.div>
         </div>
       </section>
     </MotionConfig>
